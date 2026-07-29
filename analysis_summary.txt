@@ -1,0 +1,33 @@
+============================================================
+       PRODUCT INSIGHTS - ANALYSIS SUMMARY
+============================================================
+
+Total Products Analyzed : 300
+Average Price (INR) : ₹4,376.88
+Median Price (INR) : ₹4,537.47
+Highest Price (INR) : ₹7,618.65
+Lowest Price (INR) : ₹1,297.88
+Average Rating : 2.92
+Average Reviews : 0.00
+Most Common Category : Default
+Total Categories : 40
+Total Hot Picks : 55
+Total Estimated Revenue : ₹0.00
+
+Top 5 Categories by Count:
+  - Default: 47 products
+  - Sequential Art: 34 products
+  - Nonfiction: 33 products
+  - Fiction: 19 products
+  - Young Adult: 15 products
+
+Top 5 Hot Picks:
+  - Old School (Diary Of A Wimpy Kid #10) | ₹1,511.21 | Rating: 5 | Category: Humor
+  - Superman Vol. 1: Before Truth (Superman By Gene Luen Yang #1) | ₹1,518.88 | Rating: 5 | Category: Sequential Art
+  - Agnostic: A Spirited Manifesto | ₹1,598.08 | Rating: 5 | Category: Nonfiction
+  - The Third Wave: An EntrepreneurâS Vision Of The Future | ₹1,610.85 | Rating: 5 | Category: Business
+  - Walt Disney'S Alice In Wonderland | ₹1,655.56 | Rating: 5 | Category: Childrens
+
+============================================================
+Analysis completed successfully.
+============================================================
