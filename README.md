@@ -30,6 +30,124 @@ Also required:
 - SQL Server installed and running
 - ODBC Driver 18 for SQL Server
 
+---
+
+## 3. Detailed Explanation of Each File
+
+### 3.1 scraper.py
+**Purpose:** Collect raw product data from the website.
+
+**Operations performed:**
+- Sends HTTP requests to the website using the `requests` library
+- Parses the HTML content using `BeautifulSoup`
+- Handles pagination (moves from page 1 to next pages automatically)
+- Extracts the following fields for each product:
+  - Product ID
+  - Product Name
+  - Category
+  - Price
+  - Rating
+  - Availability
+  - Product URL
+- Collects at least 300 products
+- Saves the collected data into a CSV file named `raw_products.csv`
+
+**Main Class:** `Scraper`
+
+---
+
+### 3.2 processor.py
+**Purpose:** Clean the raw data and create useful new columns.
+
+**Operations performed:**
+- Loads `raw_products.csv` into a Pandas DataFrame
+- Handles missing values and empty strings
+- Removes duplicate records
+- Cleans text columns (removes extra spaces, converts to Title Case)
+- Converts Price and Rating into proper numeric data types
+- Performs Feature Engineering:
+  - `Price_INR` → Converts price from GBP to Indian Rupees
+  - `Final_Price_INR` → Price after discount
+  - `Price_Band` → Low / Medium / High
+  - `Rating_Level` → Poor / Average / Good / Excellent
+  - `Price_Normalized` → Scaled price between 0 and 1
+  - `Hot_Pick` → Identifies high-value products
+  - `Average_Score` → Combined score of rating + normalized price
+  - `Estimated_Revenue` → Calculated revenue metric
+- Creates Python dictionaries:
+  - Product dictionary → `{product_id: (name, category, price, rating)}`
+  - Category count dictionary
+  - Category-wise price list dictionary
+- Uses built-in modules `math` and `statistics` for calculations
+- Saves the final cleaned data into `clean_products.csv`
+
+**Main Class:** `DataProcessor`
+
+---
+
+### 3.3 analyzer.py
+**Purpose:** Analyze the cleaned data and create insights + charts.
+
+**Operations performed:**
+- Loads `clean_products.csv`
+- Performs the following analysis:
+  - Basic data overview (shape, columns, data types, missing values)
+  - Price insights (average, min, max, median, cheapest & expensive products)
+  - Rating insights (distribution, rating levels)
+  - Correlation analysis between Price and Rating
+  - Category-wise analysis (top categories, average price & rating per category)
+  - Hot Picks analysis
+  - Revenue insights
+- Creates **8 professional visualizations**:
+  1. Bar Chart – Average Price by Category
+  2. Histogram – Rating Distribution
+  3. Interactive Scatter Plot – Price vs Rating (Plotly)
+  4. Count Plot – Rating Levels
+  5. Box Plot – Price by Rating Level
+  6. Horizontal Bar Chart – Top Categories
+  7. Pie Chart – Rating Level Share
+  8. Scatter Plot – Hot Picks
+- Generates a text report: `analysis_summary.txt`
+
+**Main Class:** `DataAnalyzer`
+
+---
+
+### 3.4 db_handler.py
+**Purpose:** Store the final data in SQL Server and run business queries.
+
+**Operations performed:**
+- Connects to SQL Server using `pyodbc`
+- Creates a database named `ProductDB` (if not exists)
+- Creates a table named `Products`
+- Inserts all cleaned product records into the table
+- Runs important business SQL queries such as:
+  - Total number of products
+  - Top 10 products by price
+  - Number of products per category
+  - Top rated products
+  - Average product price
+  - Hot Picks list
+  - Total estimated revenue
+- Closes the database connection safely
+
+**Main Class:** `DatabaseHandler`
+
+---
+
+### 3.5 main.py
+**Purpose:** Run the complete project in one go.
+
+**Operations performed:**
+- Calls all modules in the correct order:
+  1. Scraping
+  2. Data Processing
+  3. Analysis & Visualization
+  4. Database Integration
+- Acts as the single entry point of the project
+
+---
+
 ## How to Run
 
 **Option 1: Run Full Project (Recommended)**
